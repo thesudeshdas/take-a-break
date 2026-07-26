@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		049AFB9B54FB6992DC051058 /* SettingsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E40EBA612DF700A3B9B0062 /* SettingsManager.swift */; };
 		06781CA4557B03DA793473C0 /* SmartPauseSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4388A9383A0884FC1A0935B3 /* SmartPauseSettingsView.swift */; };
+		0919C23A29710B15FF990C74 /* PostureReminderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6957BE73CF9F1A9668246D2E /* PostureReminderView.swift */; };
 		2383E1F1C599C1A27F57AE7C /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55CF68826FB1712918A5E8B9 /* NotificationService.swift */; };
 		23C2349A93D58A5BF547CD10 /* WindowService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 346E19A36F95178DE8415C30 /* WindowService.swift */; };
 		282097CE1067B968B24B00DB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6B23028AC8271B3FE023C3C /* Assets.xcassets */; };
@@ -50,6 +51,7 @@
 		4F9A5D37D888EB08D3CF2C95 /* TakeABreak.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TakeABreak.entitlements; sourceTree = "<group>"; };
 		55CF68826FB1712918A5E8B9 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		5B0C5327E1EEEC1334AAC658 /* AppearanceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettingsView.swift; sourceTree = "<group>"; };
+		6957BE73CF9F1A9668246D2E /* PostureReminderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostureReminderView.swift; sourceTree = "<group>"; };
 		6BA32CAAFAF8DA586DA58CDE /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		6CE6B0D834B94A200AEC54BC /* BreakConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakConfiguration.swift; sourceTree = "<group>"; };
 		6D029519C54AE50C60B5FBBD /* BreakMessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakMessageView.swift; sourceTree = "<group>"; };
@@ -118,7 +120,6 @@
 			isa = PBXGroup;
 			children = (
 				C6B23028AC8271B3FE023C3C /* Assets.xcassets */,
-				C7C7419EA9B7E554091846E5 /* Sounds */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -168,13 +169,6 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
-		C7C7419EA9B7E554091846E5 /* Sounds */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Sounds;
-			sourceTree = "<group>";
-		};
 		CC5A6E20D216A139D6087472 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
@@ -190,6 +184,7 @@
 				E76F02A92E891D7C039C7689 /* BreakCountdownView.swift */,
 				6D029519C54AE50C60B5FBBD /* BreakMessageView.swift */,
 				E1D109CF3CDE6EC781BBC31E /* BreakOverlayView.swift */,
+				6957BE73CF9F1A9668246D2E /* PostureReminderView.swift */,
 				BD1CFF3869F2966FBEB9C7FA /* PreBreakNotificationView.swift */,
 			);
 			path = Break;
@@ -224,9 +219,10 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
 			};
 			buildConfigurationList = C66CE424D5A1A1FFA211925C /* Build configuration list for PBXProject "TakeABreak" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -236,6 +232,7 @@
 			mainGroup = 297EAEBAB8E7667297C4C2B0;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
+			productRefGroup = 447A5ACEAC5C5396A4134FE2 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -275,6 +272,7 @@
 				CB6FDFB85CA6444496865270 /* LaunchAtLoginService.swift in Sources */,
 				69AF831912314744883E3FCC /* MainPanelView.swift in Sources */,
 				2383E1F1C599C1A27F57AE7C /* NotificationService.swift in Sources */,
+				0919C23A29710B15FF990C74 /* PostureReminderView.swift in Sources */,
 				5BEE814A737096D101C60416 /* PreBreakNotificationView.swift in Sources */,
 				049AFB9B54FB6992DC051058 /* SettingsManager.swift in Sources */,
 				C88970089785C6640BF8DAED /* SettingsView.swift in Sources */,
@@ -300,7 +298,7 @@
 				CODE_SIGN_ENTITLEMENTS = TakeABreak/TakeABreak.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = TakeABreak/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -308,7 +306,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sudeshdas.TakeABreak;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.9;
@@ -322,7 +320,7 @@
 				CODE_SIGN_ENTITLEMENTS = TakeABreak/TakeABreak.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = TakeABreak/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -330,7 +328,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sudeshdas.TakeABreak;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.9;

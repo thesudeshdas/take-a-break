@@ -39,6 +39,29 @@ struct GeneralSettingsView: View {
                 }
             }
 
+            Section("Posture Reminders") {
+                Toggle("Enable posture reminders", isOn: $settings.configuration.postureReminderEnabled)
+
+                durationRow(
+                    label: "Reminder interval",
+                    value: $settings.configuration.postureReminderIntervalMinutes,
+                    range: 1...180,
+                    unit: "min"
+                )
+                .disabled(!settings.configuration.postureReminderEnabled)
+
+                durationRow(
+                    label: "Reminder duration",
+                    value: $settings.configuration.postureReminderDisplaySeconds,
+                    range: 1...30,
+                    unit: "sec"
+                )
+
+                Button("Test posture reminder") {
+                    timerVM.testPostureReminder()
+                }
+            }
+
             Section("Behavior") {
                 Toggle("Strict mode (no skip/postpone)", isOn: $settings.configuration.strictMode)
 

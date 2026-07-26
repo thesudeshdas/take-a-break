@@ -19,6 +19,7 @@ final class TimerViewModel {
     // MARK: - Internal
     private var timerTask: Task<Void, Never>?
     private var smartPauseTask: Task<Void, Never>?
+    private var postureReminderTask: Task<Void, Never>?
     private var targetDate: Date?
 
     // MARK: - Computed
@@ -92,6 +93,8 @@ final class TimerViewModel {
 
     init() {
         startSmartPauseMonitoring()
+        configurePostureReminders()
+        observePostureReminderSettings()
     }
 
     // MARK: - Public API
@@ -145,6 +148,47 @@ final class TimerViewModel {
         windowService.dismissBreakOverlay()
         windowService.dismissPreBreakNotification()
         phase = .idle
+    }
+
+    // MARK: - Posture Reminders
+
+    private func observePostureReminderSettings() {
+        withObservationTracking {
+            _ = settings.configuration.postureReminderEnabled
+            _ = settings.configuration.postureReminderIntervalMinutes
+            _ = settings.configuration.postureReminderDisplaySeconds
+        } onChange: { [weak self] in
+            Task { @MainActor [weak self] in
+                self?.configurePostureReminders()
+                self?.observePostureReminderSettings()
+            }
+        }
+    }
+
+    private func configurePostureReminders() {
+        postureReminderTask?.cancel()
+
+        let config = settings.configuration
+        guard config.postureReminderEnabled else { return }
+
+        let intervalMinutes = max(1, config.postureReminderIntervalMinutes)
+        let interval = Duration.seconds(intervalMinutes * 60)
+
+        postureReminderTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: interval)
+                guard !Task.isCancelled, let self else { return }
+                self.windowService.showPostureReminder(
+                    durationSeconds: self.settings.configuration.postureReminderDisplaySeconds
+                )
+            }
+        }
+    }
+
+    func testPostureReminder() {
+        windowService.showPostureReminder(
+            durationSeconds: settings.configuration.postureReminderDisplaySeconds
+        )
     }
 
     // MARK: - Private Timer Logic
