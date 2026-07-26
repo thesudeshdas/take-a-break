@@ -56,10 +56,6 @@ struct GeneralSettingsView: View {
                     range: 1...30,
                     unit: "sec"
                 )
-
-                Button("Test posture reminder") {
-                    timerVM.testPostureReminder()
-                }
             }
 
             Section("Behavior") {

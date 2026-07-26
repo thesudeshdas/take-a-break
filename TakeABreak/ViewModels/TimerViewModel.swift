@@ -185,12 +185,6 @@ final class TimerViewModel {
         }
     }
 
-    func testPostureReminder() {
-        windowService.showPostureReminder(
-            durationSeconds: settings.configuration.postureReminderDisplaySeconds
-        )
-    }
-
     // MARK: - Private Timer Logic
 
     private func startWorkTimer(duration: TimeInterval) {

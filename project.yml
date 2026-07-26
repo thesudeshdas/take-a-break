@@ -22,14 +22,14 @@ targets:
         LSUIElement: true
         CFBundleDisplayName: Take a Break
         CFBundleName: TakeABreak
-        CFBundleShortVersionString: "1.1.0"
-        CFBundleVersion: "2"
+        CFBundleShortVersionString: "1.1.1"
+        CFBundleVersion: "3"
         NSCameraUsageDescription: "Take a Break checks if your camera is in use to automatically pause break reminders during video calls."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.sudeshdas.TakeABreak
-        MARKETING_VERSION: "1.1.0"
-        CURRENT_PROJECT_VERSION: 2
+        MARKETING_VERSION: "1.1.1"
+        CURRENT_PROJECT_VERSION: 3
         SWIFT_VERSION: "5.9"
         MACOSX_DEPLOYMENT_TARGET: "14.0"
         CODE_SIGN_ENTITLEMENTS: TakeABreak/TakeABreak.entitlements
