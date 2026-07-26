@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>take a break — protect your eyes with the 20-20-20 rule</title>
-  <meta name="description" content="a lightweight macOS menu bar app that reminds you to rest your eyes. smart enough to know when not to interrupt. zero data collection. no dependencies." />
+  <title>take a break — eye breaks and posture reminders for macOS</title>
+  <meta name="description" content="a lightweight macOS menu bar app that reminds you to rest your eyes and check your posture. smart enough to know when not to interrupt. zero data collection. no dependencies." />
   <style>
     /* ── Reset & Base ────────────────────────────────── */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -327,6 +327,64 @@
     .feature-card h3 { margin-bottom: 8px; color: var(--text); }
     .feature-card p { color: var(--text-dim); font-size: 0.875rem; line-height: 1.6; }
 
+    /* ── Posture Reminders ─────────────────────────────── */
+    .posture { padding: 100px 0; }
+    .posture-layout {
+      display: grid; grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px; align-items: center; margin-top: 56px;
+    }
+    .posture-visual {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 50% 22%, rgba(124,92,252,0.25), transparent 32%),
+        linear-gradient(135deg, rgba(59,130,246,0.16), rgba(124,92,252,0.12));
+      min-height: 420px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 18px 60px rgba(0,0,0,0.32), 0 0 80px var(--glow-1);
+      position: relative; overflow: hidden;
+    }
+    .posture-overlay-card {
+      width: min(86%, 520px);
+      text-align: center;
+      padding: 34px 30px;
+      border-radius: 24px;
+      background: rgba(6,9,24,0.34);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+    }
+    .posture-icon {
+      width: 88px; height: 88px; margin: 0 auto 18px;
+      border-radius: 26px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.08);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 18px 42px rgba(0,0,0,0.28);
+    }
+    .posture-icon img { width: 48px; height: 48px; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.96; }
+    .posture-overlay-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+    .posture-overlay-card p { color: rgba(255,255,255,0.72); font-size: 1rem; max-width: 420px; margin: 0 auto 24px; }
+    .posture-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .posture-settings { display: flex; flex-direction: column; gap: 16px; }
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding: 18px 20px; border-radius: var(--radius-sm);
+      background: var(--bg-card); border: 1px solid var(--border);
+    }
+    .setting-copy strong { display: block; color: var(--text); font-size: 0.9375rem; }
+    .setting-copy span { display: block; color: var(--text-muted); font-size: 0.8125rem; margin-top: 2px; }
+    .toggle-pill {
+      width: 48px; height: 28px; padding: 3px; border-radius: 100px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); flex-shrink: 0;
+      box-shadow: 0 0 22px var(--glow-1);
+    }
+    .toggle-pill::after { content: ''; display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; margin-left: 20px; }
+    .interval-pill {
+      padding: 7px 12px; border-radius: 100px;
+      color: #fff; background: rgba(124,92,252,0.14); border: 1px solid rgba(124,92,252,0.26);
+      font-size: 0.8125rem; font-weight: 700; white-space: nowrap;
+    }
+
     /* ── Smart Pause ──────────────────────────────────── */
     .smart-pause { padding: 100px 0; }
     .sp-layout {
@@ -482,7 +540,7 @@
     /* ── Responsive ───────────────────────────────────── */
     @media (max-width: 900px) {
       .features-grid, .rule-grid { grid-template-columns: 1fr 1fr; }
-      .sp-layout { grid-template-columns: 1fr; }
+      .sp-layout, .posture-layout { grid-template-columns: 1fr; }
       .privacy-grid { grid-template-columns: repeat(2, 1fr); }
       .themes-row { grid-template-columns: repeat(3, 1fr); }
       .nav-links { display: none; }
@@ -511,6 +569,7 @@
     <ul class="nav-links">
       <li><a href="#rule">the rule</a></li>
       <li><a href="#features">features</a></li>
+      <li><a href="#posture">posture</a></li>
       <li><a href="#smart-pause">smart pause</a></li>
       <li><a href="#privacy">privacy</a></li>
       <li><a href="https://github.com/thesudeshdas/take-a-break" class="btn btn-ghost" style="padding: 6px 14px; font-size: 0.8125rem;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a></li>
@@ -523,10 +582,10 @@
   <div class="container">
     <div class="hero-badge">
       <i data-lucide="sparkles" style="width:13px;height:13px;"></i>
-      free &amp; open source for macOS
+      now with posture reminders
     </div>
-    <h1>your eyes deserve<br/>a break</h1>
-    <p>a menu bar app that reminds you to look away from the screen. it knows when you're in a call or presenting, so it waits</p>
+    <h1>your eyes and posture<br/>deserve a break</h1>
+    <p>a menu bar app that reminds you to look away from the screen and sit tall. it knows when you're in a call or presenting, so it waits</p>
     <div class="hero-buttons">
       <a href="https://github.com/thesudeshdas/take-a-break/releases" class="btn btn-primary">
         <i data-lucide="download" style="width:16px;height:16px;"></i>
@@ -550,8 +609,8 @@
             </svg>
             <span class="mockup-time" id="mockup-timer">20</span>
           </div>
-          <div class="mockup-message">look at something 20 feet away</div>
-          <div class="mockup-quote">take a deep breath and look away</div>
+          <div class="mockup-message" id="mockup-message">look at something 20 feet away</div>
+          <div class="mockup-quote" id="mockup-quote">next: posture check in 15 min</div>
         </div>
       </div>
     </div>
@@ -577,6 +636,10 @@
       <div class="proof-item">
         <span class="proof-big">&lt; 30 MB</span>
         <span class="proof-label">memory usage</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-big">15 min</span>
+        <span class="proof-label">posture default</span>
       </div>
       <div class="proof-item">
         <span class="proof-big">100%</span>
@@ -627,6 +690,12 @@
       </div>
 
       <div class="feature-card fade-in">
+        <div class="feature-icon fi-purple"><img src="assets/posture-sit-flaticon-17235663.png" alt="" style="width:24px;height:24px;object-fit:contain;filter:brightness(0) invert(1);opacity:.92;" /></div>
+        <h3>posture checks</h3>
+        <p>gentle full-screen nudges remind you to sit tall, relax your shoulders, and reset your neck</p>
+      </div>
+
+      <div class="feature-card fade-in">
         <div class="feature-icon fi-cyan"><i data-lucide="brain" class="lucide"></i></div>
         <h3>smart pause</h3>
         <p>detects video calls, screen recordings, and fullscreen apps. pauses itself so it doesn't interrupt</p>
@@ -656,6 +725,54 @@
         <p>hides the skip and postpone buttons. no way to cheat</p>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── Posture Reminders ──────────────────────────────── -->
+<section class="posture" id="posture">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="fade-in">posture checks without another app</h2>
+      <p class="section-sub fade-in">enabled by default every 15 minutes. customize the interval, display duration, or turn it off completely from settings</p>
+    </div>
+    <div class="posture-layout">
+      <div class="posture-visual fade-in">
+        <div class="posture-overlay-card">
+          <div class="posture-icon"><img src="assets/posture-sit-flaticon-17235663.png" alt="" /></div>
+          <h3>Posture check</h3>
+          <p>Sit tall, relax your shoulders, and bring your neck back to neutral.</p>
+          <div class="posture-actions">
+            <a class="btn btn-ghost" href="#posture">Remind later</a>
+            <a class="btn btn-primary" href="#posture">Got it</a>
+          </div>
+        </div>
+      </div>
+      <div class="posture-settings fade-in">
+        <div class="setting-row">
+          <div class="setting-copy">
+            <strong>Enable posture reminders</strong>
+            <span>on by default after install</span>
+          </div>
+          <div class="toggle-pill" aria-label="enabled"></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-copy">
+            <strong>Reminder interval</strong>
+            <span>change how often posture checks appear</span>
+          </div>
+          <div class="interval-pill">15 min</div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-copy">
+            <strong>Reminder duration</strong>
+            <span>short nudge, auto-dismisses if you ignore it</span>
+          </div>
+          <div class="interval-pill">3 sec</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -811,12 +928,21 @@
   // Mockup countdown: 20 → 0, synced ring + timer
   const timerEl = document.getElementById('mockup-timer');
   const ringEl = document.querySelector('.ring-progress');
+  const messageEl = document.getElementById('mockup-message');
+  const quoteEl = document.getElementById('mockup-quote');
   const C = 439.8;
   let sec = 20;
   function tick() {
     sec = sec <= 0 ? 20 : sec - 1;
     timerEl.textContent = sec;
     ringEl.style.strokeDashoffset = (sec / 20) * C;
+    if (sec <= 10) {
+      messageEl.textContent = 'Posture check';
+      quoteEl.textContent = 'sit tall, relax your shoulders';
+    } else {
+      messageEl.textContent = 'look at something 20 feet away';
+      quoteEl.textContent = 'next: posture check in 15 min';
+    }
   }
   // Kick off first tick immediately so ring starts filling
   tick();
