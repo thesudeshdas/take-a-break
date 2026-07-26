@@ -110,13 +110,16 @@ final class TimerViewModel {
         case .working(let remaining):
             timerTask?.cancel()
             phase = .paused(previousPhase: .manual, remaining: remaining)
+            configurePostureReminders()
         case .preBreak(let remaining):
             timerTask?.cancel()
             windowService.dismissPreBreakNotification()
             phase = .paused(previousPhase: .manual, remaining: remaining)
+            configurePostureReminders()
         case .paused(_, let remaining):
             phase = .working(remaining: remaining)
             startWorkTimer(duration: remaining)
+            configurePostureReminders()
         default:
             break
         }
@@ -169,7 +172,10 @@ final class TimerViewModel {
         postureReminderTask?.cancel()
 
         let config = settings.configuration
-        guard config.postureReminderEnabled else { return }
+        guard config.postureReminderEnabled, !isPaused else {
+            windowService.dismissPostureReminder()
+            return
+        }
 
         let intervalMinutes = max(1, config.postureReminderIntervalMinutes)
         let interval = Duration.seconds(intervalMinutes * 60)
@@ -178,6 +184,7 @@ final class TimerViewModel {
             while !Task.isCancelled {
                 try? await Task.sleep(for: interval)
                 guard !Task.isCancelled, let self else { return }
+                guard !self.isPaused else { continue }
                 self.windowService.showPostureReminder(
                     durationSeconds: self.settings.configuration.postureReminderDisplaySeconds
                 )
@@ -307,11 +314,13 @@ final class TimerViewModel {
                     if case .working(let remaining) = self.phase {
                         self.timerTask?.cancel()
                         self.phase = .paused(previousPhase: .working, remaining: remaining)
+                        self.configurePostureReminders()
                     }
                 } else if activeReasons.isEmpty {
                     if case .paused(.working, let remaining) = self.phase {
                         self.phase = .working(remaining: remaining)
                         self.startWorkTimer(duration: remaining)
+                        self.configurePostureReminders()
                     }
                 }
             }
